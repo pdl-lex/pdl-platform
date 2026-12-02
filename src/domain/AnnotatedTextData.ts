@@ -11,6 +11,7 @@ export type BaseSpan = Pick<AnnotationSpan, "type" | "start" | "end" | "text">
 export type TextFormatSpan = Schemas["TextAnnotationSpan"]
 export type LinkSpan = Schemas["LinkAnnotationSpan"]
 export type CrossRefSpan = Schemas["CrossRefAnnotationSpan"]
+export type CrossRefTarget = Schemas["CrossRefTarget"]
 export type BibRefSpan = Schemas["BibRefAnnotationSpan"]
 export type XmlAttributeSpan = Schemas["XmlAttributeSpan"]
 

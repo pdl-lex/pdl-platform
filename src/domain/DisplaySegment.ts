@@ -1,3 +1,5 @@
+import { CrossRefTarget } from "./AnnotatedTextData"
+
 export interface TextSegment {
   type: "text"
   text: string
@@ -5,19 +7,20 @@ export interface TextSegment {
 }
 
 interface BaseLinkSegment {
-  target: string
   text: string
   content: TextSegment[]
 }
 
 export interface LinkSegment extends BaseLinkSegment {
   type: "link"
+  target: string
 }
 
 export interface CrossReferenceSegment extends BaseLinkSegment {
   type: "crossref"
-  variant?: string | null
-  missing: boolean | null
+  target?: CrossRefTarget | null
+  variant?: "arrow" | null
+  missing: boolean
 }
 
 export interface BibReferenceSegment {

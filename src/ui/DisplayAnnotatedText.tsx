@@ -10,7 +10,7 @@ import {
 } from "../domain/DisplaySegment"
 import classNames from "classnames"
 import "./AnnotatedText.sass"
-import AnnotatedTextData from "../domain/AnnotatedTextData"
+import AnnotatedTextData, { CrossRefTarget } from "../domain/AnnotatedTextData"
 import { createDisplaySegments } from "../utils/SpanAccumulator"
 
 function DisplayPlainText({ segment }: { segment: TextSegment }) {
@@ -26,23 +26,49 @@ function DisplayLink({ segment }: { segment: LinkSegment }) {
   return <Link to={segment.target}>{segment.text}</Link>
 }
 
+function crossReferenceUrl({
+  source,
+  sourceId,
+  lemma,
+}: CrossRefTarget): string | null {
+  const reference = sourceId ?? lemma
+  if (!reference) {
+    return null
+  }
+  return `/search?${new URLSearchParams({ lemma: reference, resources: source })}`
+}
+
 function DisplayCrossReference({
   segment,
 }: {
   segment: CrossReferenceSegment
 }) {
-  return segment.missing ? (
-    <Tooltip label={"Eintrag fehlt"}>
-      <Text
-        span
-        className={classNames(segment.type, segment.variant, "missing")}
-        c="dimmed"
-      >
+  const url = segment.target ? crossReferenceUrl(segment.target) : null
+
+  if (segment.missing) {
+    return (
+      <Tooltip label={"Eintrag fehlt"}>
+        <Text
+          span
+          className={classNames(segment.type, segment.variant, "missing")}
+          c="dimmed"
+        >
+          <RenderSegments segments={segment.content} />
+        </Text>
+      </Tooltip>
+    )
+  }
+
+  if (url === null) {
+    return (
+      <span className={classNames(segment.variant)}>
         <RenderSegments segments={segment.content} />
-      </Text>
-    </Tooltip>
-  ) : (
-    <Link to={`${segment.target}`} className={classNames(segment.variant)}>
+      </span>
+    )
+  }
+
+  return (
+    <Link to={url} className={classNames(segment.variant)}>
       <RenderSegments segments={segment.content} />
     </Link>
   )
