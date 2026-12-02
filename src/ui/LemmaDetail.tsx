@@ -106,7 +106,8 @@ function Variants({ variants }: { variants: string[] }) {
 }
 
 function Grammar({ entry }: { entry: Entry }) {
-  const features = _.compact([entry.nPos, entry.gender, entry.number])
+  const { pos, gender, number } = entry.grammar
+  const features = _.compact([pos?.normalized, gender?.value, number?.value])
   return (
     features.length > 0 && (
       <MetaDataRow title={"Grammatik"}>
@@ -128,18 +129,18 @@ function MetaDataSection({ entry }: { entry: Entry }) {
         <Table.Tbody>
           <Variants variants={entry.variants} />
           <Grammar entry={entry} />
-          <Dictionary resourceKey={entry.source} />
+          <Dictionary resourceKey={entry.meta.source} />
         </Table.Tbody>
       </Table>
     </LemmaDetailSection>
   )
 }
 
-function SenseSection({ sense }: { sense?: Sense[] }) {
+function SenseSection({ senses }: { senses: Sense[] }) {
   return (
-    !!sense && (
+    senses.length > 0 && (
       <LemmaDetailSection title={"Bedeutungen"}>
-        <DisplaySense senses={sense} showExamples={false} />
+        <DisplaySense senses={senses} showExamples={false} />
       </LemmaDetailSection>
     )
   )
@@ -199,21 +200,22 @@ function CreditSection({ resource }: { resource: ResourceKey }) {
 }
 
 function DisplayLemmaDetail({ entry }: { entry: Entry }) {
-  const corpusExamples =
-    entry.cit?.filter((c) => c.type === "corpus_example") || []
+  const corpusExamples = entry.citations.filter(
+    (c) => c.type === "corpus_example",
+  )
   return (
     <>
       <LemmaHeader headword={entry.headword} />
       <MetaDataSection entry={entry} />
-      <SenseSection sense={entry.sense} />
-      <EtymologySection etymology={entry.etym} />
+      <SenseSection senses={entry.senses} />
+      <EtymologySection etymology={entry.etymology} />
       {entry.compounds && entry.compounds.length > 0 && (
         <CompoundSection compounds={entry.compounds} />
       )}
       {corpusExamples.length > 0 && (
         <CorpusExampleSection examples={corpusExamples} />
       )}
-      <CreditSection resource={entry.source} />
+      <CreditSection resource={entry.meta.source} />
     </>
   )
 }

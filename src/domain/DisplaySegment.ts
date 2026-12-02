@@ -16,8 +16,8 @@ export interface LinkSegment extends BaseLinkSegment {
 
 export interface CrossReferenceSegment extends BaseLinkSegment {
   type: "crossref"
-  variant: string
-  missing: boolean
+  variant?: string | null
+  missing: boolean | null
 }
 
 export interface BibReferenceSegment {
