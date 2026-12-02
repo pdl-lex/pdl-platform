@@ -1,6 +1,7 @@
+import { components } from "../api/schema"
 import _ from "lodash"
 
-export type ResourceKey = "bwb" | "dibs" | "wbf" | "dwds" | "awb"
+export type ResourceKey = components["schemas"]["Source"]
 export interface Resource {
   key: ResourceKey
   color: string

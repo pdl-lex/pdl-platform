@@ -30,8 +30,11 @@ class SpanAccumulator {
   segments: TextFormatSpan[]
 
   constructor(data: AnnotatedTextData) {
+    const displaySpans = data.annotations.filter(
+      (span) => span.type !== "xmlattribute",
+    )
     const [textSpans, containers] = _.partition(
-      data.annotations,
+      displaySpans,
       (span) => span.type === "text",
     )
     this.textSpans = textSpans
@@ -75,7 +78,9 @@ class SpanAccumulator {
       return {
         ...container,
         content: [...content],
-        fullReference: createDisplaySegments(container.fullReference),
+        fullReference: container.fullReference
+          ? createDisplaySegments(container.fullReference)
+          : [],
       }
     }
     return { ...container, content: [...content] }

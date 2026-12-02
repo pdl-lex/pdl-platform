@@ -24,3 +24,24 @@ VITE_OIDC_CLIENT_ID  # client ID of the OIDC application in Authentik
 ## Starting the Development Server
 
 To run the app locally, execute `npm run dev`.
+
+## API Types
+
+The types for API responses in `src/api/schema.d.ts` are generated from the OpenAPI schema of the
+[pdl-api](https://github.com/pdl-lex/pdl-api) with
+[openapi-typescript](https://openapi-ts.dev/). Don't edit this file by hand. Instead, regenerate it
+whenever the API models change:
+
+```sh
+npm run generate:api
+```
+
+By default, this reads the schema from a locally running API at
+`http://127.0.0.1:8000/openapi.json`, so the generated types match whichever pdl-api branch you are
+running. To use a different instance, set `OPENAPI_URL`:
+
+```sh
+OPENAPI_URL=https://api.lexoterm.de/openapi.json npm run generate:api
+```
+
+Commit the regenerated file together with the frontend changes that depend on it.
