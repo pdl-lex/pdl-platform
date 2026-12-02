@@ -203,7 +203,7 @@ export interface components {
         };
         /** EntryMeta */
         EntryMeta: {
-            source: components["schemas"]["Resource"];
+            source: components["schemas"]["Source"];
             /** Sourceid */
             sourceId?: string | null;
             /** Sourceurl */
@@ -306,14 +306,9 @@ export interface components {
              */
             items: components["schemas"]["LemmaInfo"][];
         };
-        /**
-         * Resource
-         * @enum {string}
-         */
-        Resource: "bdo" | "bwb" | "dibs" | "wbf" | "dwds" | "awb";
         /** ResourceCount */
         ResourceCount: {
-            source: components["schemas"]["Resource"];
+            source: components["schemas"]["Source"];
             /** Count */
             count: number;
         };
@@ -335,6 +330,11 @@ export interface components {
             /** Sourceid */
             sourceId?: string | null;
         };
+        /**
+         * Source
+         * @enum {string}
+         */
+        Source: "bwb" | "dibs" | "wbf" | "dwds" | "awb";
         /** TextAnnotationSpan */
         TextAnnotationSpan: {
             /** Start */
@@ -431,7 +431,7 @@ export interface operations {
                 lemma?: string | null;
                 pos?: string | null;
                 npos?: string | null;
-                resources?: components["schemas"]["Resource"][] | null;
+                resources?: components["schemas"]["Source"][] | null;
                 senses?: string | null;
                 etymology?: string | null;
                 page?: number;
@@ -470,7 +470,7 @@ export interface operations {
                 lemma?: string | null;
                 pos?: string | null;
                 npos?: string | null;
-                resources?: components["schemas"]["Resource"][] | null;
+                resources?: components["schemas"]["Source"][] | null;
                 senses?: string | null;
                 etymology?: string | null;
                 page?: number;
