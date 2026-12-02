@@ -97,7 +97,7 @@ export interface components {
              */
             type: "bibref";
             /** Bibid */
-            bibId: string | null;
+            bibId: string;
             fullReference?: components["schemas"]["AnnotatedTextData"] | null;
             /** Bibliographyurl */
             bibliographyUrl?: string | null;
@@ -127,15 +127,24 @@ export interface components {
              * @enum {string}
              */
             type: "crossref";
-            /** Target */
-            target: string;
+            target?: components["schemas"]["CrossRefTarget"] | null;
             /** Variant */
-            variant?: string | null;
+            variant?: "arrow" | null;
             /**
              * Missing
              * @default false
              */
-            missing: boolean | null;
+            missing: boolean;
+        };
+        /** CrossRefTarget */
+        CrossRefTarget: {
+            source: components["schemas"]["Source"];
+            /** Sourceid */
+            sourceId?: string | null;
+            /** Lemma */
+            lemma?: string | null;
+            /** Senseid */
+            senseId?: string | null;
         };
         /** Entry */
         Entry: {
@@ -149,7 +158,10 @@ export interface components {
              * @default #
              */
             indexLetter: string;
-            /** Variants */
+            /**
+             * Variants
+             * @default []
+             */
             variants: string[];
             etymology?: components["schemas"]["AnnotatedTextData"] | null;
             /**
@@ -163,7 +175,7 @@ export interface components {
              * Family
              * @default []
              */
-            family: string[];
+            family: components["schemas"]["AnnotatedTextData"][];
             /**
              * Derivations
              * @default []
