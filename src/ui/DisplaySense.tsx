@@ -80,7 +80,7 @@ function SenseItem({
       data-sense-n={`${sense.label}.`}
       fz={"sm"}
     >
-      <Text span size={"sm"}>
+      <Text span size={"sm"} className={classes.definition}>
         <DisplayAnnotatedText data={sense.definition} />
         {examples.length > 0 && ToggleExamplesButton}
       </Text>
