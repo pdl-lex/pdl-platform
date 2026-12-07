@@ -54,13 +54,12 @@ function SenseItem({
   showExamples: boolean
   depth: number
 }) {
-  const examples =
-    sense.cit?.filter(
-      (c) =>
-        ["example", "constructed", "attested"].includes(c.type) &&
-        c.text &&
-        c.text.trim() !== "",
-    ) || []
+  const examples = sense.citations.filter(
+    (c) =>
+      ["example", "constructed", "attested"].includes(c.type) &&
+      c.text &&
+      c.text.trim() !== "",
+  )
   const [opened, { toggle }] = useDisclosure(showExamples)
   const Icon = opened ? IconMessageMinus : IconMessagePlus
 
@@ -76,19 +75,19 @@ function SenseItem({
     <List.Item
       key={index}
       className={classNames({
-        [classes.numbered_sense_item]: !!sense.n,
+        [classes.numbered_sense_item]: !!sense.label,
       })}
-      data-sense-n={`${sense.n}.`}
+      data-sense-n={`${sense.label}.`}
       fz={"sm"}
     >
       <Text span size={"sm"}>
-        {sense.def && <DisplayAnnotatedText data={sense.def} />}
+        <DisplayAnnotatedText data={sense.definition} />
         {examples.length > 0 && ToggleExamplesButton}
       </Text>
       {examples.length > 0 && <Examples examples={examples} opened={opened} />}
-      {!!sense.sense && (
+      {sense.senses.length > 0 && (
         <DisplaySense
-          senses={sense.sense}
+          senses={sense.senses}
           showExamples={showExamples}
           depth={depth + 1}
         />

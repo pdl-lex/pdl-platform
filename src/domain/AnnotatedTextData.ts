@@ -1,36 +1,18 @@
-export interface BaseSpan {
-  type: string
-  start: number
-  end: number
-  text: string
-}
-export interface TextFormatSpan extends BaseSpan {
-  type: "text"
-  labels: string[]
-}
+import { components } from "../api/schema"
 
-export interface LinkSpan extends BaseSpan {
-  type: "link"
-  target: string
-}
+type Schemas = components["schemas"]
 
-export interface CrossRefSpan extends BaseSpan {
-  type: "crossref"
-  target: string
-  variant: string
-  missing: boolean
-}
+type AnnotatedTextData = Schemas["AnnotatedTextData"]
+export default AnnotatedTextData
 
-export interface BibRefSpan extends BaseSpan {
-  type: "bibref"
-  bibId: string
-  fullReference: AnnotatedTextData
-}
+export type AnnotationSpan = AnnotatedTextData["annotations"][number]
+export type BaseSpan = Pick<AnnotationSpan, "type" | "start" | "end" | "text">
+
+export type TextFormatSpan = Schemas["TextAnnotationSpan"]
+export type LinkSpan = Schemas["LinkAnnotationSpan"]
+export type CrossRefSpan = Schemas["CrossRefAnnotationSpan"]
+export type CrossRefTarget = Schemas["CrossRefTarget"]
+export type BibRefSpan = Schemas["BibRefAnnotationSpan"]
+export type XmlAttributeSpan = Schemas["XmlAttributeSpan"]
 
 export type ContainerSpan = LinkSpan | CrossRefSpan | BibRefSpan
-export type AnnotationSpan = TextFormatSpan | ContainerSpan
-
-export default interface AnnotatedTextData {
-  text: string
-  annotations: AnnotationSpan[]
-}

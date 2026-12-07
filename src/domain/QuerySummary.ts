@@ -1,20 +1,7 @@
-import Entry from "./Entry"
-import { ResourceKey } from "./Resource"
+import { components } from "../api/schema"
 
-interface ResourceCount {
-  source: ResourceKey
-  count: number
-}
+type Schemas = components["schemas"]
 
-export type LemmaInfo = Pick<
-  Entry,
-  "lexId" | "sourceId" | "headword" | "source" | "gender" | "nPos" | "number"
-> & {
-  mainSenses: readonly string[]
-}
-
-export interface QuerySummary {
-  countsByResource: readonly ResourceCount[]
-  items: readonly LemmaInfo[]
-  total: number
-}
+export type ResourceCount = Schemas["ResourceCount"]
+export type LemmaInfo = Schemas["LemmaInfo"]
+export type QuerySummary = Schemas["QuerySummary"]

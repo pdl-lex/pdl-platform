@@ -105,6 +105,7 @@ function LemmaListItem({
     ["Substantiv", "Subst."],
     ["Adjektiv", "Adj."],
   ])
+  const pos = lemma.grammar.pos?.normalized ?? null
 
   return (
     <List.Item
@@ -123,7 +124,7 @@ function LemmaListItem({
         >
           <DisplayResource
             style={{ textIndent: 0, paddingLeft: "none" }}
-            name={lemma.source}
+            name={lemma.meta.source}
             variant="default"
             radius="sm"
           />{" "}
@@ -135,7 +136,7 @@ function LemmaListItem({
             span
             size="sm"
           >
-            {posMapping.get(lemma.nPos) || lemma.nPos} {lemma.gender}{" "}
+            {posMapping.get(pos) || pos} {lemma.grammar.gender?.value}{" "}
           </Text>
           <Text span size="sm">
             {lemma.mainSenses.length > 0 && (
