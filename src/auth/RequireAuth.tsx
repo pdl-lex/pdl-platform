@@ -25,7 +25,7 @@ function SignInPrompt() {
         <IconLock size={48} stroke={1.5} />
         <Title order={2}>Anmeldung erforderlich</Title>
         <Text>
-          Dieser Bereich steht angemeldeten Nutzerinnen und Nutzern zur
+          Dieser Bereich steht nur angemeldeten Nutzerinnen und Nutzern zur
           Verfügung.
         </Text>
         <Button color="lexoterm-primary" onClick={signIn}>Anmelden</Button>
