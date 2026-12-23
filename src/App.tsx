@@ -16,6 +16,7 @@ import CmsPage from "./pages/CmsPage"
 import toPathFromSlug from "./utils/toPathFromSlug"
 import AuthCallback from "./pages/AuthCallback"
 import RequireAuth from "./auth/RequireAuth"
+import { useRefreshExpiredSession } from "./auth/useRefreshExpiredSession"
 
 const queryClient = new QueryClient()
 
@@ -28,7 +29,12 @@ export type AppRoute = {
 
 
 const toplevelRoutes: AppRoute[] = [
-  { path: "/search", Component: SearchView, title: "Suche" },
+  {
+    path: "/search",
+    Component: SearchView,
+    title: "Suche",
+    requiresAuth: true,
+  },
   { path: "/tools", Component: Tools, title: "Werkzeuge" },
   { path: "/dictionaries", Component: Dictionaries, title: "Wörterbücher" },
 ]
@@ -57,6 +63,8 @@ type CmsRoute = {
 }
 
 function AppContent() {
+  useRefreshExpiredSession()
+
   const { data, error, isLoading } =
     useCmsCollection<CmsPageCollectionResponse>("pages", {
       fetchOptions: {

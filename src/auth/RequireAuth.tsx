@@ -25,7 +25,7 @@ function SignInPrompt() {
         <IconLock size={48} stroke={1.5} />
         <Title order={2}>Anmeldung erforderlich</Title>
         <Text>
-          Dieser Bereich steht angemeldeten Nutzerinnen und Nutzern zur
+          Dieser Bereich steht nur angemeldeten Nutzerinnen und Nutzern zur
           Verfügung.
         </Text>
         <Button color="lexoterm-primary" onClick={signIn}>Anmelden</Button>
@@ -40,10 +40,20 @@ export default function RequireAuth({
   children: React.ReactNode
 }) {
   const auth = useAuth()
+  const isSilentRenewError =
+    auth.error?.source === "signinSilent" ||
+    auth.error?.source === "renewSilent"
+  const isRefreshPending = !!auth.user?.expired && !!auth.user.refresh_token
 
   if (auth.isAuthenticated) return <>{children}</>
-  if (auth.error) return <AuthError message={auth.error.message} />
-  if (auth.isLoading || auth.activeNavigator || hasAuthParams())
+  if (auth.error && !isSilentRenewError)
+    return <AuthError message={auth.error.message} />
+  if (
+    auth.isLoading ||
+    auth.activeNavigator ||
+    hasAuthParams() ||
+    isRefreshPending
+  )
     return <AuthPending />
   return <SignInPrompt />
 }
