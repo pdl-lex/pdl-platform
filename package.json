@@ -11,20 +11,21 @@
     "generate:api": "openapi-typescript ${OPENAPI_URL:-http://127.0.0.1:8000/openapi.json} -o src/api/schema.d.ts"
   },
   "dependencies": {
+    "@fontsource/noto-sans": "^5.3.1",
     "@mantine/core": "8.3.8",
     "@mantine/form": "^8.3.10",
     "@mantine/hooks": "8.3.8",
     "@mantinex/mantine-logo": "^2.0.0",
-    "@payloadcms/richtext-lexical": "^3.80.0",
+    "@payloadcms/richtext-lexical": "^3.97.0",
     "@tabler/icons-react": "^3.35.0",
     "@tanstack/react-query": "^5.90.11",
     "classnames": "^2.5.1",
     "lodash": "^4.17.21",
     "oidc-client-ts": "^3.5.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
     "react-oidc-context": "^3.3.1",
-    "react-router-dom": "^7.9.6"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@types/lodash": "^4.17.21",
